@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var MAKER = 'Made by Frans Thijssen';
-  var APP_VERSIE = '1.30 (2026.11.17)';
+  var APP_VERSIE = '1.30.1 (2026.12.23)';
 
   // Splitverhouding als '4-voor-1', of bij een samenvoeging (verhouding onder 1, zoals Unilever 8/9) '8-voor-9 (samenvoeging)'.
   function splitTekst(r) {
@@ -1156,7 +1156,7 @@
       if (r.notities.length) regels.push('<span class="zacht">Let op: ' + h(r.notities.join('; ')) + '.</span>');
     } else regels.push('<span class="zacht" style="color:var(--wait-ink)" data-pf-buiten="' + h(r.status) + '">Telt niet mee: ' + h(r.reden) + '</span>');
     var dvl = r.divVerloop || [];
-    var knoppen = '<div class="knoppen pf-knoppen">' + (!r.heelVerkocht ? '<button class="knop rand klein" data-pf-verkoop="' + h(p.id) + '">Verkopen</button>' : '') + '<button class="knop rand klein" data-pf-bewerk="' + h(p.id) + '">Bewerken</button>' + (dvl.length ? '<button class="knop rand klein" data-pf-dividend="' + h(p.id) + '">Dividend (' + dvl.length + ')</button>' : '') + '<button class="knop rand klein" data-weg="' + h(p.id) + '" aria-label="Verwijder aankoop ' + h(r.naam) + '">Verwijder</button></div>';
+    var knoppen = '<div class="knoppen pf-knoppen">' + (!r.heelVerkocht ? '<button class="knop rand klein" data-pf-bijkoop="' + h(p.ticker) + '">Bijkopen</button><button class="knop rand klein" data-pf-verkoop="' + h(p.id) + '">Verkopen</button>' : '') + '<button class="knop rand klein" data-pf-bewerk="' + h(p.id) + '">Bewerken</button>' + (dvl.length ? '<button class="knop rand klein" data-pf-dividend="' + h(p.id) + '">Dividend (' + dvl.length + ')</button>' : '') + '<button class="knop rand klein" data-weg="' + h(p.id) + '" aria-label="Verwijder aankoop ' + h(r.naam) + '">Verwijder</button></div>';
     var form = '';
     if (pfOpen.id === p.id && pfOpen.soort === 'verkoop') {
       var nietEur = String(p.valuta).toUpperCase() !== 'EUR';
@@ -1245,7 +1245,7 @@
       s += '<p class="hoe-rij">' + hoe('berekening', 'Hoe rekent de portefeuille?') + '</p>';
     }
     var opties = DATA.aandelen.slice().sort(function (x, y) { return x.naam.localeCompare(y.naam); }).map(function (a) { return '<option value="' + h(a.ticker) + '" data-valuta="' + h(a.valuta) + '">' + h(a.naam + ' (' + a.ticker + ')') + '</option>'; }).join('');
-    s += '<div class="kaart-plat"><h2>Aankoop toevoegen' + (pfs.length > 1 ? ' aan ' + h(act.naam) : '') + '</h2><form id="pf" novalidate><div class="velden">' +
+    s += '<div class="kaart-plat"><h2>Aankoop toevoegen' + (pfs.length > 1 ? ' aan ' + h(act.naam) : '') + '</h2><p class="zacht">Bijgekocht? Voeg het hier toe als een nieuwe aankoop: de eerdere aankoop blijft ongewijzigd en elke aankoop houdt zijn eigen koers en datum.</p><form id="pf" novalidate><div class="velden">' +
       '<div class="veld-breed"><label for="pf-t">Aandeel</label><select id="pf-t" data-zoek>' + opties + '</select></div>' +
       '<div><label for="pf-n">Aantal stuks</label><input id="pf-n" type="number" inputmode="decimal" step="any" min="0"></div>' +
       '<div><label for="pf-k">Aankoopkoers per stuk</label><input id="pf-k" type="number" inputmode="decimal" step="any" min="0"></div>' +
@@ -1292,6 +1292,12 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-pf-verkoop]'), function (b) { b.addEventListener('click', function () { pfOpen = { id: b.getAttribute('data-pf-verkoop'), soort: 'verkoop' }; route(); var f = document.querySelector('[data-pf-verkoopform]'); if (f && f.scrollIntoView) f.scrollIntoView({ block: 'center' }); }); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-pf-bewerk]'), function (b) { b.addEventListener('click', function () { pfOpen = { id: b.getAttribute('data-pf-bewerk'), soort: 'bewerk' }; route(); var f = document.querySelector('[data-pf-bewerkform]'); if (f && f.scrollIntoView) f.scrollIntoView({ block: 'center' }); }); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-pf-dividend]'), function (b) { b.addEventListener('click', function () { pfOpen = { id: b.getAttribute('data-pf-dividend'), soort: 'dividend' }; route(); var f = document.querySelector('[data-pf-dividendform]'); if (f && f.scrollIntoView) f.scrollIntoView({ block: 'center' }); }); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pf-bijkoop]'), function (b) { b.addEventListener('click', function () {
+      var s2 = document.getElementById('pf-t'), f = document.getElementById('pf'); if (!s2 || !f) return;
+      s2.value = b.getAttribute('data-pf-bijkoop'); s2.dispatchEvent(new Event('change'));
+      var d = document.getElementById('pf-d'); if (d && !d.value) d.value = vandaag();
+      var n = document.getElementById('pf-n'); if (f.scrollIntoView) f.scrollIntoView({ block: 'center' }); if (n) n.focus();
+    }); });
     var df = document.querySelector('[data-pf-dividendform]');
     if (df) df.addEventListener('submit', function (e) {
       e.preventDefault();

@@ -2,6 +2,9 @@
 
 Vanaf versie 1.0: 1.0.x voor kleine verbeteringen en reparaties, 1.1, 1.2, … voor nieuwe onderdelen.
 
+## 1.30.1 (2026.12.23)
+- **Knop Bijkopen** bij elke open positie: vult het aankoopformulier met dat fonds en de datum van vandaag. Een bijkoop is een eigen aankoop; de eerdere aankoop blijft ongewijzigd (eigen koers, datum en kosten). Uitleg boven het formulier.
+
 ## 1.30 (2026.11.17)
 - **Geen stil verdwenen NAIC-oordeel meer.** Had een aandeel in uw portefeuille een NAIC-oordeel en nu niet, dan staat het bij Signalen (en op de tegel), met het laatst bekende oordeel en de datum. Ligt het aan ontbrekende gegevens, dan heet het “NAIC tijdelijk onbekend”: dat zegt niets over het bedrijf en is geen verkoopsignaal. Bij Kansen staat zo’n fonds onder “Niet meer Kopen” als “tijdelijk onbekend”.
 - Komt het oordeel na een storing ongewijzigd terug, dan telt het niet als “nieuw”, en de pushmeldingen sturen bij een storing geen koop- of verkoopmelding (ook niet als het oordeel terugkomt).
